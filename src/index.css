@@ -1,0 +1,14 @@
+@import "tailwindcss";
+
+/* Forzamos a que todo el documento use colores HEX en lugar de funciones modernas */
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+/* Anulamos cualquier variable de Tailwind que use oklch por defecto en el PDF */
+@layer base {
+  * {
+    border-color: #d1d5db !important; /* gray-300 manual */
+  }
+}
