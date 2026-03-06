@@ -1,14 +1,200 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 
 /* Forzamos a que todo el documento use colores HEX en lugar de funciones modernas */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+	--background: #ffffff;
+	--foreground: #171717;
 }
 
 /* Anulamos cualquier variable de Tailwind que use oklch por defecto en el PDF */
 @layer base {
-  * {
-    border-color: #d1d5db !important; /* gray-300 manual */
-  }
+	* {
+		border-color: #d1d5db !important; /* gray-300 manual */
+	}
+}
+
+.container-main {
+	font-family: 'Segoe UI', Arial, sans-serif;
+	background: #f4f7f6;
+	min-height: 100 screen;
+	color: #333;
+	padding: 20px;
+}
+.card {
+	background: white;
+	max-width: 600px;
+	margin: 20px auto;
+	padding: 30px;
+	border-radius: 12px;
+	box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+.stepper {
+	display: flex;
+	justify-content: space-around;
+	max-width: 400px;
+	margin: 0 auto 30px;
+}
+.step {
+	width: 35px;
+	height: 35px;
+	border-radius: 50%;
+	background: #ddd;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-weight: bold;
+	color: white;
+}
+.step.active {
+	background: #2c3e50;
+}
+
+input,
+select {
+	width: 100%;
+	padding: 12px;
+	margin: 8px 0;
+	border: 1px solid #ccc;
+	border-radius: 6px;
+	box-sizing: border-box;
+	font-size: 16px;
+}
+label {
+	font-size: 12px;
+	font-weight: bold;
+	text-transform: uppercase;
+	color: #7f8c8d;
+}
+
+.btn {
+	width: 100%;
+	padding: 15px;
+	border: none;
+	border-radius: 6px;
+	font-weight: bold;
+	cursor: pointer;
+	font-size: 14px;
+	margin-top: 10px;
+	transition: 0.3s;
+}
+.btn-primary {
+	background: #2c3e50;
+	color: white;
+}
+.btn-next {
+	background: #27ae60;
+	color: white;
+}
+.btn-add {
+	background: transparent;
+	border: 2px dashed #bdc3c7;
+	color: #48dd61;
+	margin-bottom: 20px;
+}
+.btn-back {
+	background: #ecf0f1;
+	color: #7f8c8d;
+	width: 48%;
+}
+.btn-download {
+	background: #e67e22;
+	color: white;
+	font-size: 18px;
+}
+
+.item-row {
+	background: #f9f9f9;
+	padding: 15px;
+	border-radius: 8px;
+	margin-bottom: 15px;
+	position: relative;
+	border: 1px solid #eee;
+}
+.btn-del {
+	position: absolute;
+	top: 10px;
+	right: 10px;
+	color: #e74c3c;
+	background: none;
+	border: none;
+	cursor: pointer;
+	font-size: 18px;
+}
+
+/* Estilos del PDF */
+#pdf-area {
+	background: white;
+	width: 800px;
+	padding: 50px;
+	color: #000;
+	margin: 0 auto;
+	border: 1px solid #ddd;
+}
+.pdf-header {
+	border-bottom: 3px solid #000;
+	padding-bottom: 20px;
+	margin-bottom: 30px;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+}
+.pdf-table {
+	width: 100%;
+	border-collapse: collapse;
+	margin-top: 20px;
+}
+.pdf-table th {
+	border-bottom: 2px solid #000;
+	padding: 12px;
+	text-align: left;
+	font-size: 12px;
+	text-transform: uppercase;
+}
+.pdf-table td {
+	padding: 12px;
+	border-bottom: 1px solid #eee;
+	font-size: 14px;
+}
+.pdf-total-box {
+	margin-left: auto;
+	width: 250px;
+	margin-top: 30px;
+}
+.total-row {
+	display: flex;
+	justify-content: space-between;
+	padding: 5px 0;
+}
+.total-final {
+	background: #000;
+	color: white;
+	padding: 10px;
+	margin-top: 10px;
+	font-weight: bold;
+	font-size: 20px;
+}
+
+@media (max-width: 600px) {
+	.card {
+		padding: 15px;
+	}
+	.btn-back {
+		width: 100%;
+	}
+}
+.pdf-logo {
+	max-height: 70px; /* Ajustamos un poco para dar aire al teléfono */
+	max-width: 180px;
+	display: block;
+	margin-bottom: 5px; /* Espacio pequeño entre logo y número */
+}
+
+.tel-presupuesto {
+	display: block;
+	font-size: 13px; /* Tamaño discreto pero legible */
+	color: #555; /* Gris oscuro para que no sea tan fuerte como el negro */
+	font-weight: 600;
+	letter-spacing: 0.5px;
+	margin-bottom: 15px;
+	
 }
